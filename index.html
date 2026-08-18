@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Location Check-In</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 60px 20px;
+      background: #f5f7fa;
+    }
+    button {
+      padding: 18px 28px;
+      border: 0;
+      border-radius: 10px;
+      background: #1769ff;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #status {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📍 Location Check-In</h2>
+<p>Please tap below to share your current location.</p>
+
+<button onclick="shareLocation()">Share My Location</button>
+
+<div id="status"></div>
+
+<script>
+function shareLocation() {
+  const status = document.getElementById("status");
+
+  if (!navigator.geolocation) {
+    status.textContent = "Location services are not supported.";
+    return;
+  }
+
+  status.textContent = "Requesting your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+
+      status.innerHTML =
+        "Location obtained.<br>" +
+        "Accuracy: approximately " +
+        Math.round(accuracy) + " metres.";
+
+      /*
+       * At this stage the page has the coordinates.
+       * We will add the secure server/database
+       * connection in the next step.
+       */
+      console.log({
+        latitude: lat,
+        longitude: lon,
+        accuracy: accuracy
+      });
+    },
+    error => {
+      status.textContent =
+        "Location permission was denied or unavailable.";
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 30000,
+      maximumAge: 0
+    }
+  );
+}
+</script>
+
+</body>
+</html>
